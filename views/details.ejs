@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head.ejs') %>
+<body>
+  <%- include('./partials/nav.ejs') %>
+
+  <h2>Code Details</h2>
+  <div class="details content">
+    <h3 class="title header"><%= code.title %></h3>
+    <span class="type"><%= code.type %></span>
+    <div class="content">
+      <% if (code.type==='code') { %>
+            <%- '<pre>' + code.code.join('<br>') + '</pre>'; %>
+      <% } %>
+      
+      <% if (code.type==='link') { %>
+        <p><a href="<%= code.code %>" class="link" target="_blank">
+          <%= code.title %>
+        </a></p>
+      <% } %>
+
+      <% if (code.type==='list') { %>
+        <p class="list"><%- code.code[0] + '...';  %></p>
+      <% } %>
+    </div>
+      <p class="tag">Tags: <%= code.tags.join(' ') %></p>
+      <a class="delete" data-doc="<%=code._id%>">delete</a>
+  </div>
+  
+  <%- include('./partials/footer.ejs') %>
+
+  <script>
+    const _trashcan = document.querySelector('a.delete');
+
+    _trashcan.addEventListener('click', (e) => {
+      const endpoint = `/code/${_trashcan.dataset.doc}`;
+
+      fetch(endpoint, {
+        method: 'DELETE'
+      })
+        .then((response)=> response.json())
+        .then((data) => window.location.href = data.redirect)
+        .catch(err => console.log(err));
+    });
+  </script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head.ejs') %>
+<body>
+  <%- include('./partials/nav.ejs') %>
+
+  <div class="code content">
+    <h2>All Code</h2>
+    <% if (code.length> 0) { %>
+      <% code.forEach(element => { %>
+        <a href="/code/<%=element._id%>"><h3 class="title header"><%= element.title.trim() %></h3></a>
+        <span class="type"><%= element.type %></span>
+
+        <% if (element.type==='code') { %>
+            <%- '<pre>' + element.code[0] + '...</pre>'; %>
+        <% } %>
+        
+        <% if (element.type==='link') { %>
+          <p><a href="<%= element.code %>" class="link" target="_blank">
+            <%= element.title %>
+          </a></p>
+        <% } %>
+
+        <% if (element.type==='list') { %>
+          <p><%- element.code[0] + '...';  %></p>
+        <% } %>
+        <p class="tag">Tags: <%= element.tags.join(' ') %></p>
+      <% }) %>
+    <% } else { %>
+      <p>No code found</p>
+    <% } %>
+  </div>
+  
+  <%- include('./partials/footer.ejs') %>
+</body>
+
+</html>
+
+
